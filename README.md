@@ -66,7 +66,7 @@ Counts, medians, differences, p-value and significant values were also observed 
 'plot_comparison(expr,gene, cancer_type)' - A box plot looking at TP53 WT tumour, MUT tumour and Normal tissue using matplotlib.figure
 Lastly, a 'run_analysis(expression_path, gene, cancer_type)' - produced an end summary run from a CSV file containing the verdict which determines if p53 is a target gene, a proliferation gene or neither. 
 
-From my analysis: 
+**From my analysis:**
 AEN expression had a high expression outliers which made Mann Whitney U test appropriate to use instead of a t-test 
 The Verdict produced was down as the switch that is turned on by p53 is gone, producing a direct gene. 
 
