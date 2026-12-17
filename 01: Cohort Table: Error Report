@@ -5,4 +5,3 @@ Some of my
 I made mistakes such as forgetting '.' in my code thus producing a syntax error;
 Line 7 of question 1a produced a nameerror because I incorrectly defined 'df' as 'DF' which would unfortunately interrupt my flow of code. 
 At times I would forget that I need to keep the column dataset the same as the raw dataset.
-Towards the end of my cohort table, this is what happened.
