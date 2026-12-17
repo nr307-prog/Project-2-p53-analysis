@@ -53,3 +53,41 @@ Tumour: 1099
 Normal: 113
 Median follow up years: 2.5
 Deceased: 198
+
+**Notebook 2: p53 analysis**
+
+This analysis observes the single gene expression of AEN across TCGA tumour types: normal vs tumour tissue. It also observes the TP53 mutation through wild type and mutation tumour samples. 
+These columns are a representation for single sample for p53: `sample_id`, `patient_id`, `cancer_type`, `group` (`tumour` or `normal`), `tp53_status` (`MUT`, `WT`, or `NaN`), `tp53_cn`, `gene_cn`, and `log2_tpm`.
+
+Overview of tasks 2,3 and 4: 
+'expression_by_cancer_type(expr)` | Summarises tumour-only expression in descending order by cancer type (BRCA) 
+'compare_groups (expr, group_col, group_a, group_b)'- Stats test Mann Whitney U comparison.
+Counts, medians, differences, p-value and significant values were also observed here.
+'plot_comparison(expr,gene, cancer_type)' - A box plot looking at TP53 WT tumour, MUT tumour and Normal tissue using matplotlib.figure
+Lastly, a 'run_analysis(expression_path, gene, cancer_type)' - produced an end summary run from a CSV file containing the verdict which determines if p53 is a target gene, a proliferation gene or neither. 
+
+From my analysis: 
+AEN expression had a high expression outliers which made Mann Whitney U test appropriate to use instead of a t-test 
+The Verdict produced was down as the switch that is turned on by p53 is gone, producing a direct gene. 
+
+**Results Produced Below:**
+
+{'gene': 'AEN',
+ 'cancer_type': 'BRCA',
+ 'n_samples': 4935,
+ 'landscape_top': 'COAD',
+ 'tumour_vs_normal': {'n_a': 1092,
+  'n_b': 179,
+  'median_a': 3.3321,
+  'median_b': 2.6208,
+  'difference': 0.7113,
+  'p_value': 3.245410239901222e-43,
+  'significant': True},
+ 'tp53': {'n_a': 261,
+  'n_b': 524,
+  'median_a': 3.2405,
+  'median_b': 3.3464,
+  'difference': -0.1059000000000001,
+  'p_value': 0.022381325015109782,
+  'significant': True},
+ 'verdict': 'down'}
