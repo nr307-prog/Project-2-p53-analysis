@@ -4,9 +4,34 @@ Decide whether that gene's expression responds to loss of p53 function in human 
 Notebook 1- load and clean data: 
 In this notebook, I aim to load a raw TCGA-style phenotype CSV, that cleans and standardises sample variables into six summary metrics that are used in table 1. 
 
-**Functions include: **
-
-Task 1a : load_and clean(path:str) -> pd.DataFrame 
+**Task 1a : load_and clean(path:str) -> pd.DataFrame**
 - This reads the raw data, maps and cleans the 7 fields in the cohort. It works to drop duplicate sample_id rows and resets the row index and returns a data frame in which the columns are organised and ordered.
+- Variables such as 'vital_clean' allow for the messy data to be revised and provides, consistent capitalisation and removal of whitespace.
+- Return function is important for organising the dataset in sample_id
 
+ **Task 1b - describe_cohort**
+ 
+  In this section, the cleaned dataframe is returned by load_and_clean and produces a dictionary of the summary metrics of Cohort Table 1
+  n_patients and n_samples are different because patients have a unique barcode however they may have submitted multiple samples. This helps to make the data produced easier to read and understand.
+- The columns are produced in order of output, source raw column and its type. (can be observed in cohort table 1 in colab)
+
+- return {
+      "n_patients": int(clean["patient_id"].nunique()),
+      "n_samples": int(len(clean)),
+      "n_tumour": int(clean["is_tumour"].sum()),
+      "n_normal": int(len(clean) - clean["is_tumour"].sum()),
+      "median_followup_years": float(clean["followup_years"].median()),
+      "n_deceased": int((clean["vital_status"] == "Dead").sum()),
+  }
+
+  **Sample_types mapping**
+  This is how the sample types were mapped by connecting the numeric code to the correct sample type in the dataset
   
+  SAMPLE_TYPES = {
+    "01": "Primary Tumor",
+    "06": "Metastatic",
+    "11": "Solid Tissue Normal",
+}
+
+Sentinels were essential to convert before calling pd.to_numeric
+Float was 
