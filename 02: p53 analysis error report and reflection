@@ -6,4 +6,4 @@ In my code writing I cam across these challenges:
 In conducting a Mann whintney U test, I used scipy in my line of code, however this was not defined which created 'NameError'. I solved this by removing scipy and just using 'mannwhitneyu' as it was imported into the setup cell.
 Task 4: In the plot_comparison task. it was difficult seperating the box plot dot dataset. I tried changing the variables of 'jitter', alpha and s to change the opacity, size and spacing of the dots to make sure that it can be observable by the eye.
 Although I was able to produce this visualisation of the AEN gene in BRCA in a box plot, I was not able to control how the data itself can be visualised properly. I will keep trying to change it but for now this is my case. 
-Task 4 allowed me to experiment with colours that would be allow a person to look at the data without obscuring data points. I chose: green, dark blue and crimson
+Task 4 allowed me to experiment with colours that would be allow a person to look at the data without obscuring data points. I chose: green, dark blue and cyan.
