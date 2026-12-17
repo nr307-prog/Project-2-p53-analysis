@@ -34,4 +34,22 @@ In this notebook, I aim to load a raw TCGA-style phenotype CSV, that cleans and 
 }
 
 Sentinels were essential to convert before calling pd.to_numeric
-Float was 
+Float dtype for followup_years keep float64 numeric even when values are missing 
+It was important for the sample_type_code to be normalised to two digit mapped strings before it is mapped in SAMPLE_TYPES
+
+**End Result:**
+
+my_cohort = describe_cohort(clean)
+
+print("BRCA Cohort Table 1 Values")
+for key, val in my_cohort.items():
+    print(f"{key}: {val}")
+
+#Output: 
+BRCA Cohort Table 1 Values
+Patients: 1093
+Samples: 1212
+Tumour: 1099
+Normal: 113
+Median follow up years: 2.5
+Deceased: 198
