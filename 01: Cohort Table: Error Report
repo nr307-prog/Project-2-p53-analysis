@@ -1,7 +1,5 @@
-Part of my code was not working, I did this to change it:
 I had an Implementation error, Assertion Error
 I became confused between my personal dataset of 1277 and the example dataset which had 1212 rows 
-Some of my 
 I made mistakes such as forgetting '.' in my code thus producing a syntax error;
 Line 7 of question 1a produced a nameerror because I incorrectly defined 'df' as 'DF' which would unfortunately interrupt my flow of code. 
 At times I would forget that I need to keep the column dataset the same as the raw dataset.
